@@ -75,7 +75,7 @@
 		property="og:description"
 		content="We build apps and websites fast. From idea to launch in days, not months."
 	/>
-	<meta property="og:image" content="/og-image.jpg" />
+	<meta property="og:image" content="/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:locale" content="en_US" />
@@ -89,7 +89,7 @@
 		property="twitter:description"
 		content="We build apps and websites fast. From idea to launch in days, not months."
 	/>
-	<meta property="twitter:image" content="https://makeitsup.com/twitter-image.jpg" />
+	<meta property="twitter:image" content="https://makeitsup.com/twitter-image.png" />
 	<meta name="twitter:creator" content="@eravitw" />
 
 	<!-- Theme Color -->
