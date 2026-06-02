@@ -20,7 +20,7 @@
 	const navLinks = [
 		{ label: 'Works', href: '#works' },
 		{ label: 'Services', href: '#services' },
-		{ label: 'Founder', href: '/founder' },
+		{ label: 'Founder', href: '/founder' }
 	];
 
 	const services = [
@@ -507,7 +507,8 @@
 				<div class="mb-6 flex h-40 items-center justify-center rounded-lg bg-muted/50 p-4">
 					<div class="w-full rounded-lg border border-border bg-background p-3 font-mono text-xs">
 						<div class="mb-1 text-muted-foreground">
-							<span class="text-primary/500">sprint</span>(<span class="text-foreground">week</span>) {'{'} <br />
+							<span class="text-primary/500">sprint</span>(<span class="text-foreground">week</span
+							>) {'{'} <br />
 						</div>
 						<div class="flex items-center gap-2 pl-3">
 							<span class="text-green-500">✓</span>

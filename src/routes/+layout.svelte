@@ -6,7 +6,7 @@
 	let { children } = $props();
 </script>
 
-<ModeWatcher defaultMode="dark" />
+<ModeWatcher defaultMode="light" />
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <main class="min-h-screen">
