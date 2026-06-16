@@ -122,29 +122,29 @@
 </svelte:head>
 
 <main class="min-h-screen bg-background text-foreground antialiased">
-	<div class="mx-auto max-w-2xl py-12 md:py-16">
+	<div class="mx-auto max-w-2xl px-4 py-12 md:py-16">
 		<!-- ─ HEADER ──────────────────────────────────────── -->
 		<header
 			in:fly={{ y: 16, duration: 600, easing: cubicOut }}
 			out:fade={{ duration: 300 }}
-			class="mb-8 flex items-start gap-4"
+			class="mb-8 flex flex-wrap items-start gap-4"
 		>
 			<img
 				in:fade={{ duration: 500, delay: 100 }}
 				src="/ravi.jpg"
 				alt="Profile picture of {name}"
-				class="h-16 w-16 shrink-0 rounded-xl border border-border object-cover"
+				class="h-14 w-14 shrink-0 rounded-xl border border-border object-cover sm:h-16 sm:w-16"
 			/>
 
 			<div class="min-w-0 flex-1">
-				<h1 class="text-3xl font-bold tracking-tight text-foreground">{name}</h1>
-				<p class="mt-1 text-base text-muted-foreground">{role}</p>
+				<h1 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{name}</h1>
+				<p class="mt-1 text-sm text-muted-foreground sm:text-base">{role}</p>
 			</div>
 
 			<div
 				in:fly={{ x: 16, duration: 500, delay: 200, easing: cubicOut }}
 				out:fade={{ duration: 300 }}
-				class="ml-auto sm:flex"
+				class="w-full sm:w-auto"
 			>
 				<a
 					href="https://twitter.com/messages/compose?recipient_id=eravitw"
@@ -164,7 +164,7 @@
 		<div
 			in:fly={{ y: 12, duration: 500, delay: 150, easing: cubicOut }}
 			out:fade={{ duration: 300 }}
-			class="m-4 flex flex-wrap gap-x-8 gap-y-3"
+			class="flex flex-wrap gap-x-8 gap-y-3 px-4"
 		>
 			<div>
 				<p class="mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
@@ -252,7 +252,7 @@
 			</p>
 
 			<div class="space-y-0">
-				{#each journey as item, i}
+				{#each journey as item, i (item.title)}
 					<div
 						in:fly={{ y: 12, duration: 500, delay: stagger(i, 400, 100), easing: cubicOut }}
 						out:fade={{ duration: 300 }}
@@ -300,7 +300,7 @@
 
 								{#if item.highlights && item.highlights.length > 0}
 									<ul class="mb-3 space-y-1.5">
-										{#each item.highlights as highlight}
+										{#each item.highlights as highlight (highlight)}
 											<li class="flex items-start gap-2 text-sm text-muted-foreground">
 												<span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground"
 												></span>
@@ -313,7 +313,7 @@
 								<!-- Tech Logos instead of text -->
 								{#if item.tech && item.tech.length > 0}
 									<div class="mt-3 flex flex-wrap items-center gap-2">
-										{#each item.tech as tech}
+										{#each item.tech as tech (tech)}
 											{#if techLogos[tech]}
 												<div class="group relative">
 													<img
@@ -358,7 +358,7 @@
 			</p>
 
 			<div class="my-8 flex flex-wrap gap-2">
-				{#each skills as skill, i}
+				{#each skills as skill, i (skill.name)}
 					<div in:fade={{ duration: 400, delay: stagger(i, 700, 30) }} class="group relative">
 						<img
 							src={skill.url}
@@ -382,7 +382,7 @@
 					out:fade={{ duration: 300 }}
 					class="rounded-xl border border-border bg-card p-6"
 				>
-					<h3 class="mb-2 text-2xl leading-tight font-bold tracking-tight text-foreground">
+					<h3 class="mb-2 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
 						Get in Touch
 					</h3>
 					<p class="mb-6 text-sm text-muted-foreground">
@@ -540,7 +540,7 @@
 					out:fade={{ duration: 300 }}
 					class="rounded-xl border border-border bg-card p-6"
 				>
-					<h3 class="mb-3 text-2xl leading-tight font-bold tracking-tight text-foreground">
+					<h3 class="mb-3 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
 						LET'S BUILD
 					</h3>
 					<p class="mb-6 text-sm text-muted-foreground">
