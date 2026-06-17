@@ -79,8 +79,8 @@
 			title: 'Full Stack Developer',
 			company: 'Freelance',
 			location: 'Remote',
-			period: 'Aug 2023 — Jan 2024',
-			datetime: '2023-08',
+			period: 'Sep 2025 — Oct 2025',
+			datetime: '2025-09',
 			description:
 				'Built production SaaS applications end-to-end, from database schema design to deployed UI.',
 			highlights: [
