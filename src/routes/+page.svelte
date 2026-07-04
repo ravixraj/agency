@@ -46,12 +46,31 @@
 	function close() {
 		mobileOpen = false;
 	}
+
+	import { fly } from 'svelte/transition';
+  import { cubicInOut } from 'svelte/easing';
+
+  let currentIndex = $state(0);
+  
+  const texts = [
+    "design",
+    "build",
+    "launch"
+  ];
+
+  $effect(() => {
+    const interval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % texts.length;
+    }, 2000);
+
+    return () => clearInterval(interval);
+  });
 </script>
 
 <svelte:head>
 	<!-- Primary Meta Tags -->
-	<title>MakeItsUp | Web & Mobile Apps Development Agency | Fast MVP Launch</title>
-	<meta name="title" content="MakeItsUp | Web & Mobile Apps Development Agency" />
+	<title>RavixStudio | Web & Mobile Apps Development Agency | Fast MVP Launch</title>
+	<meta name="title" content="RavixStudio | Web & Mobile Apps Development Agency" />
 	<meta
 		name="description"
 		content="We build apps and websites fast. From idea to launch in days, not months. MVP development, SaaS, AI agents & mobile apps. Book your free strategy call."
@@ -60,36 +79,36 @@
 		name="keywords"
 		content="web development, mobile app development, MVP, SaaS, AI agents, startup development, React Native, SvelteKit, Nodejs, Express, SQLite, PostgreSQL"
 	/>
-	<meta name="author" content="MakeItsUp" />
+	<meta name="author" content="RavixStudio" />
 	<meta name="robots" content="index, follow" />
 	<meta name="language" content="English" />
 
 	<!-- Canonical URL -->
-	<link rel="canonical" href="https://makeitsup.com" />
+	<link rel="canonical" href="https://RavixStudio.com" />
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://makeitsup.com/" />
-	<meta property="og:title" content="MakeItsUp | Web & Mobile Apps Development Agency" />
+	<meta property="og:url" content="https://RavixStudio.com/" />
+	<meta property="og:title" content="RavixStudio | Web & Mobile Apps Development Agency" />
 	<meta
 		property="og:description"
 		content="We build apps and websites fast. From idea to launch in days, not months."
 	/>
-	<meta property="og:image" content="/og-image.png" />
+	<!-- <meta property="og:image" content="/og-image.png" /> -->
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:site_name" content="MakeItsUp" />
+	<meta property="og:site_name" content="RavixStudio" />
 
 	<!-- Twitter -->
 	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content="https://makeitsup.com/" />
-	<meta property="twitter:title" content="MakeItsUp | Web & Mobile Apps Development Agency" />
+	<meta property="twitter:url" content="https://RavixStudio.com/" />
+	<meta property="twitter:title" content="RavixStudio | Web & Mobile Apps Development Agency" />
 	<meta
 		property="twitter:description"
 		content="We build apps and websites fast. From idea to launch in days, not months."
 	/>
-	<meta property="twitter:image" content="https://makeitsup.com/twitter-image.png" />
+	<meta property="twitter:image" content="https://eravitw.com/twitter-image.png" />
 	<meta name="twitter:creator" content="@eravitw" />
 
 	<!-- Theme Color -->
@@ -118,7 +137,7 @@
 					<path d="M5 20L8 12L12 15L16 6L19 20" />
 				</svg>
 			</span>
-			<span class="text-lg font-bold tracking-tight text-foreground">makeitsup</span>
+			<span class="text-lg font-bold tracking-tight text-foreground">RavixStudio</span>
 		</a>
 
 		<div class="hidden md:flex">
@@ -145,7 +164,7 @@
 				target="_blank"
 				class="bg-primary px-5 text-sm font-semibold tracking-wide text-primary-foreground shadow-sm transition-all hover:opacity-90 active:scale-95"
 			>
-				Book Free Strategy Call
+				Let's Talk
 			</Button>
 		</div>
 
@@ -193,7 +212,7 @@
 									<path d="M5 16L5 10L12 15L19 4L19 20" />
 								</svg>
 							</span>
-							<Sheet.Title class="text-base font-bold text-foreground">makeitsup</Sheet.Title>
+							<Sheet.Title class="text-base font-bold text-foreground">RavixStudio</Sheet.Title>
 						</a>
 					</Sheet.Header>
 
@@ -225,186 +244,168 @@
 </header>
 
 <section
-	class="relative w-full overflow-hidden bg-background"
-	style="min-height: clamp(420px, 60vh, 680px);"
+	class="relative flex min-h-[clamp(420px,60vh,680px)] w-full items-center justify-center overflow-hidden bg-background"
 	id="hero-section"
 >
-	<div
-		class="pointer-events-none absolute inset-0 opacity-[0.03]"
-		style="background-image: linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px); background-size: 40px 40px;"
-	></div>
-	<div
-		class="pointer-events-none absolute top-0 right-0 h-105 w-105 translate-x-1/4 -translate-y-1/4 rounded-full opacity-10"
-		style="background: radial-gradient(circle, var(--primary) 0%, transparent 70%);"
-	></div>
+	<div class="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+		<!-- Hero Heading -->
+		<div class="my-12 max-w-4xl text-center">
+	<h1 class="font-bold text-3xl tracking-tight text-foreground uppercase md:text-4xl">
+  We 
+  <span 
+    class="text-primary inline-grid place-items-center h-[1.2em] overflow-hidden align-baseline"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    {#each texts as text, i}
+      {#if i === currentIndex}
+        <span 
+          class="col-start-1 row-start-1 whitespace-nowrap"
+          in:fly={{ y: 8, duration: 450, easing: cubicInOut }}
+          out:fly={{ y: -8, duration: 450, easing: cubicInOut }}
+        >
+          {text}
+        </span>
+      {/if}
+    {/each}
+  </span>
+  web, mobile apps & AI tools.
+</h1>
+</div>
 
-	<div class="relative mx-auto flex max-w-6xl items-center px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-		<div class="flex w-full flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-20">
+		<!-- Grid with gap-8 ensures arrows center perfectly in the space between cards -->
+		<div class="grid w-full max-w-md grid-cols-2 gap-8">
+			<!-- 1. Idea Card -->
 			<div
-				class="flex min-w-0 flex-1 flex-col items-center gap-6 text-center md:items-start md:text-left"
+				class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
 			>
-				<h1
-					class="font-heading text-4xl leading-[1.1] font-black tracking-tight sm:text-5xl lg:text-6xl"
-				>
-					Build Apps & Websites<br />
-					<span class="text-primary">in 2 Weeks.</span>
-				</h1>
-				<p class="max-w-md items-center text-base leading-relaxed text-muted-foreground">
-					We design, build and deploy web apps, mobile apps and AI tools.
-				</p>
-				<div class="flex flex-wrap items-center gap-4">
-					<Button size="lg" href="https://cal.com/calravi/30min" target="_blank"
-						>Start Your Project</Button
+				<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+					<svg
+						class="size-5 text-primary"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
 					>
-					<Button variant="outline" size="lg" href="#process">See Process</Button>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+						/>
+						<circle cx="12" cy="7" r="4" />
+					</svg>
 				</div>
-				<div
-					class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground md:justify-start md:text-sm"
-				>
-					<span>✓ 5+ Products Launched</span>
-					<span>•</span>
-					<span>4.9/5 rating</span>
-					<span>•</span>
-					<span>2-week delivery</span>
+				<span class="text-sm font-bold text-foreground">Idea</span>
+				<span class="text-xs text-muted-foreground">Validate your idea</span>
+
+				<!-- Arrow: Idea → Build (Right) -->
+				<div class="absolute top-1/2 -right-4 hidden -translate-y-1/2 sm:flex">
+					<svg viewBox="0 0 32 12" class="w-8 text-muted-foreground/60">
+						<path
+							d="M0 6 H26 M22 2 L26 6 L22 10"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-dasharray="4 3"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
 				</div>
 			</div>
 
-			<div class="flex flex-1 justify-center md:justify-end">
-				<!-- Grid with gap-6 ensures arrows center perfectly in the space between cards -->
-				<div class="grid w-full max-w-md grid-cols-2 gap-6">
-					<!-- 1. Idea Card -->
-					<div
-						class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
+			<!-- 2. Build Card -->
+			<div
+				class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
+			>
+				<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+					<svg
+						class="size-5 text-primary"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
 					>
-						<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-							<svg
-								class="size-5 text-primary"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
-								/>
-								<circle cx="12" cy="7" r="4" />
-							</svg>
-						</div>
-						<span class="text-sm font-bold text-foreground">Idea</span>
-						<span class="text-xs text-muted-foreground">Validate your idea</span>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+						/>
+					</svg>
+				</div>
+				<span class="text-sm font-bold text-foreground">Build</span>
+				<span class="text-xs text-muted-foreground">Build MVP fast</span>
 
-						<!-- Arrow: Idea → Build (Right) -->
-						<div class="absolute top-1/2 -right-3 hidden -translate-y-1/2 sm:flex">
-							<svg viewBox="0 0 24 12" class="w-6 text-muted-foreground/40">
-								<path
-									d="M0 6 H18 M14 2 L18 6 L14 10"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-dasharray="4 3"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-						</div>
-					</div>
+				<!-- Arrow: Build ↓ Grow (Down) -->
+				<div class="absolute -bottom-4 left-1/2 hidden -translate-x-1/2 sm:flex">
+					<svg viewBox="0 0 12 32" class="h-8 text-muted-foreground/60">
+						<path
+							d="M6 0 V26 M2 22 L6 26 L10 22"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-dasharray="4 3"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+				</div>
+			</div>
 
-					<!-- 2. Build Card -->
-					<div
-						class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
+			<!-- 3. Grow Card -->
+			<div
+				class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
+			>
+				<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+					<svg
+						class="size-5 text-primary"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
 					>
-						<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-							<svg
-								class="size-5 text-primary"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
-								/>
-							</svg>
-						</div>
-						<span class="text-sm font-bold text-foreground">Build</span>
-						<span class="text-xs text-muted-foreground">Build MVP fast</span>
+						<line x1="18" y1="20" x2="18" y2="10" />
+						<line x1="12" y1="20" x2="12" y2="4" />
+						<line x1="6" y1="20" x2="6" y2="14" />
+					</svg>
+				</div>
+				<span class="text-sm font-bold text-foreground">Grow</span>
+				<span class="text-xs text-muted-foreground">Scale your product</span>
+			</div>
 
-						<!-- Arrow: Build ↓ Launch (Down) -->
-						<div class="absolute -bottom-3 left-1/2 hidden -translate-x-1/2 sm:flex">
-							<svg viewBox="0 0 12 24" class="h-6 text-muted-foreground/40">
-								<path
-									d="M6 0 V18 M2 14 L6 18 L10 14"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-dasharray="4 3"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-						</div>
-					</div>
-
-					<!-- 3. Grow Card -->
-					<div
-						class="relative flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4"
+			<!-- 4. Launch Card (Blue Theme) -->
+			<div
+				class="relative flex flex-col items-center gap-2 rounded-2xl border-2 border-primary bg-primary/10 p-4 shadow-lg shadow-primary/10 dark:bg-primary/20"
+			>
+				<div class="flex size-10 items-center justify-center rounded-xl bg-primary">
+					<svg
+						class="size-5"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
 					>
-						<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-							<svg
-								class="size-5 text-primary"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<line x1="18" y1="20" x2="18" y2="10" />
-								<line x1="12" y1="20" x2="12" y2="4" />
-								<line x1="6" y1="20" x2="6" y2="14" />
-							</svg>
-						</div>
-						<span class="text-sm font-bold text-foreground">Grow</span>
-						<span class="text-xs text-muted-foreground">Scale your product</span>
-					</div>
+						<path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4" />
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+						/>
+					</svg>
+				</div>
+				<span class="text-sm font-bold text-primary">Launch</span>
+				<span class="text-xs text-foreground/80">Launch to market</span>
 
-					<!-- 4. Launch Card (Blue Theme) -->
-					<div
-						class="relative flex flex-col items-center gap-2 rounded-2xl border-2 border-primary bg-primary/10 p-4 shadow-lg shadow-primary/10 dark:bg-primary/20"
-					>
-						<div class="flex size-10 items-center justify-center rounded-xl bg-primary">
-							<svg
-								class="size-5"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4" />
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
-								/>
-							</svg>
-						</div>
-						<span class="text-sm font-bold text-primary">Launch</span>
-						<span class="text-xs text-foreground/80">Launch to market</span>
-
-						<!-- Arrow: Launch ← Grow (Left) -->
-						<div class="absolute top-1/2 -left-3 hidden -translate-y-1/2 sm:flex">
-							<svg viewBox="0 0 24 12" class="w-6 text-muted-foreground/40">
-								<path
-									d="M24 6 H6 M10 2 L6 6 L10 10"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-dasharray="4 3"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-						</div>
-					</div>
+				<!-- Arrow: Launch ← Grow (Left) -->
+				<div class="absolute top-1/2 -left-4 hidden -translate-y-1/2 sm:flex">
+					<svg viewBox="0 0 32 12" class="w-8 text-muted-foreground/60">
+						<path
+							d="M32 6 H6 M10 2 L6 6 L10 10"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-dasharray="4 3"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
 				</div>
 			</div>
 		</div>
@@ -586,7 +587,7 @@
 						target="_blank"
 						class="bg-foreground text-background hover:bg-foreground/90"
 					>
-						Start Your Project
+						Book Free Strategy Call
 					</Button>
 
 					<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -613,7 +614,7 @@
 
 						<!-- Email -->
 						<a
-							href="mailto:info@makeitsup.com"
+							href="mailto:info@RavixStudio.com"
 							class="flex items-center gap-2 rounded-lg bg-primary-foreground/10 px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/20"
 						>
 							<IconMail class="h-4 w-4" />

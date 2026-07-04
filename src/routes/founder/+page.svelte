@@ -164,7 +164,7 @@
 		<div
 			in:fly={{ y: 12, duration: 500, delay: 150, easing: cubicOut }}
 			out:fade={{ duration: 300 }}
-			class="flex flex-wrap gap-x-8 gap-y-3 px-4"
+			class="flex flex-wrap gap-x-8 gap-y-3"
 		>
 			<div>
 				<p class="mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
@@ -216,7 +216,7 @@
 			in:fly={{ y: 16, duration: 600, delay: 200, easing: cubicOut }}
 			out:fade={{ duration: 300 }}
 			aria-label="About"
-			class="mb-12 space-y-3 text-sm leading-relaxed text-muted-foreground"
+			class="my-12 space-y-3 text-sm leading-relaxed text-muted-foreground"
 		>
 			<p>
 				I'm a <strong class="font-medium text-foreground/90">self-taught developer</strong> and most
