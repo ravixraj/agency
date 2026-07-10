@@ -382,7 +382,9 @@
 					out:fade={{ duration: 300 }}
 					class="rounded-xl border border-border bg-card p-6"
 				>
-					<h3 class="mb-2 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
+					<h3
+						class="mb-2 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl"
+					>
 						Get in Touch
 					</h3>
 					<p class="mb-6 text-sm text-muted-foreground">
@@ -540,7 +542,9 @@
 					out:fade={{ duration: 300 }}
 					class="rounded-xl border border-border bg-card p-6"
 				>
-					<h3 class="mb-3 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
+					<h3
+						class="mb-3 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl"
+					>
 						LET'S BUILD
 					</h3>
 					<p class="mb-6 text-sm text-muted-foreground">
