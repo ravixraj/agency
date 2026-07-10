@@ -10,7 +10,8 @@
 		IconRocket,
 		IconServer,
 		IconRobot,
-		IconUsers
+		IconVideo,
+		IconBrandWhatsapp
 	} from '@tabler/icons-svelte';
 	import { Button } from '$lib/components/ui/button';
 	import * as NavigationMenu from '$lib/components/ui/navigation-menu';
@@ -28,17 +29,17 @@
 		{
 			icons: [IconWorld, IconDeviceMobile],
 			title: 'WEB & MOBILE',
-			description: 'Custom websites and iOS/Android apps built for performance and speed'
+			description: 'Fast, scalable apps that users love and investors fund.'
 		},
 		{
 			icons: [IconRocket, IconCode],
 			title: 'SAAS & MVPS',
-			description: 'Launch your product fast. From idea to live product in weeks, not months'
+			description: 'From idea to live product in weeks, not months.'
 		},
 		{
 			icons: [IconServer, IconRobot],
 			title: 'BACKEND & AI',
-			description: 'Scalable server architecture with AI agents to automate your business'
+			description: 'Secure, scalable servers and AI agents that work 24/7.'
 		}
 	];
 
@@ -65,7 +66,6 @@
 </script>
 
 <svelte:head>
-	<!-- Primary Meta Tags -->
 	<title>MakeItUP | Web & Mobile Apps Development Agency</title>
 	<meta name="title" content="MakeItUP | Web & Mobile Apps Development Agency" />
 	<meta
@@ -146,6 +146,7 @@
 				target="_blank"
 				class="bg-primary px-5 text-sm font-semibold tracking-wide text-primary-foreground shadow-sm transition-all hover:opacity-90 active:scale-95"
 			>
+				<IconVideo class="size-4" />
 				Let's Talk
 			</Button>
 		</div>
@@ -212,11 +213,13 @@
 
 					<div class="border-t border-border px-4 py-4">
 						<Button
-							href="#contact"
+							href="https://cal.com/calravi/30min"
+							target="_blank"
 							onclick={close}
 							class="w-full bg-primary text-sm font-semibold text-primary-foreground hover:opacity-90"
 						>
-							Book Free Strategy Call
+							<IconVideo class="size-4" />
+							Let's Talk
 						</Button>
 					</div>
 				</Sheet.Content>
@@ -233,7 +236,7 @@
 		class="mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8"
 	>
 		<!-- Hero Heading -->
-		<div class="my-12 max-w-4xl text-center">
+		<div class="my-8 max-w-4xl text-center">
 			<h1 class="text-3xl font-bold tracking-tight text-foreground uppercase md:text-4xl">
 				We
 				<span
@@ -253,7 +256,7 @@
 						{/if}
 					{/each}
 				</span>
-				web, mobile apps & AI tools.
+				web, mobile apps & AI agents.
 			</h1>
 		</div>
 
@@ -491,7 +494,7 @@
 						Design & Plan
 					</h3>
 					<p class="text-sm leading-relaxed text-muted-foreground">
-						Wireframes and architecture plan in one week.
+						Wireframes and architecture plan in few days.
 					</p>
 				</Card.Root>
 			</div>
@@ -533,7 +536,7 @@
 						Build & Grow
 					</h3>
 					<p class="text-sm leading-relaxed text-muted-foreground">
-						Weekly sprints. You see progress every step.
+						Weekly sprints. You see working code every Friday.
 					</p>
 				</Card.Root>
 			</div>
@@ -582,7 +585,7 @@
 						Launch & Support
 					</h3>
 					<p class="text-sm leading-relaxed text-muted-foreground">
-						Go live. Handle deployment, and stay on hand for bug fixes and feature additions.
+						We deploy and provide 30 days free support.
 					</p>
 				</Card.Root>
 			</div>
@@ -607,34 +610,23 @@
 							target="_blank"
 							class="bg-foreground text-background hover:bg-foreground/90"
 						>
+							<IconVideo class="size-5" />
 							Book Free Strategy Call
 						</Button>
 
 						<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-							<!-- Phone -->
+							<!-- WhatsApp -->
 							<a
-								href="tel:+919350167284"
+								href="https://api.whatsapp.com/send?phone=919350167284"
 								class="flex items-center gap-2 rounded-lg bg-primary-foreground/10 px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/20"
 							>
-								<svg
-									class="h-4 w-4"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-									stroke-width="2"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-									/>
-								</svg>
-								<span>+91 9350167284</span>
+								<IconBrandWhatsapp class="size-4" />
+								<span>Send a Message</span>
 							</a>
 
 							<!-- Email -->
 							<a
-								href="mailto:info@MakeItUP.com"
+								href="mailto:hello@raviraj.xyz"
 								class="flex items-center gap-2 rounded-lg bg-primary-foreground/10 px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/20"
 							>
 								<IconMail class="h-4 w-4" />
