@@ -557,7 +557,7 @@
 						rel="noopener noreferrer"
 						class="mb-8 inline-flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
 					>
-						BOOK FREE CONSULTATION
+						Talk With me
 					</a>
 
 					<div class="space-y-4">
