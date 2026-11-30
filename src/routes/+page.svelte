@@ -22,7 +22,7 @@
 	const navLinks = [
 		{ label: 'Works', href: '#works' },
 		{ label: 'Services', href: '#services' },
-		{ label: 'Founder', href: '#founder' }
+		{ label: 'About', href: '#about' }
 	];
 
 	const services = [
@@ -116,7 +116,7 @@
 		{
 			type: 'work',
 			title: 'Founder & Developer',
-			company: 'MakesItsUp Studio',
+			company: 'Self Employed',
 			location: 'Remote, Part-time',
 			period: 'Jan 2026 — Present',
 			datetime: '2026-01',
@@ -146,11 +146,8 @@
 			period: 'Sep 2025 — Oct 2025',
 			datetime: '2025-09',
 			description:
-				'Built production SaaS applications end-to-end, from database schema design to deployed UI.',
-			highlights: [
-				'Delivered Two projects for startups and small businesses',
-				'Specialized in TypeScript and modern web frameworks'
-			],
+				'Shipped 2 production SaaS apps end to end from database design to deployed UI, using TypeScript and modern web frameworks.',
+			highlights: [],
 			tech: [
 				'TypeScript',
 				'React',
@@ -170,8 +167,8 @@
 </script>
 
 <svelte:head>
-	<title>MakeItUP | Web & Mobile Apps Development Agency</title>
-	<meta name="title" content="MakeItUP | Web & Mobile Apps Development Agency" />
+	<title>Ravi Raj | Web & Mobile Apps Development Agency</title>
+	<meta name="title" content="Ravi Raj | Web & Mobile Apps Development Agency" />
 	<meta
 		name="description"
 		content="We build apps and websites fast. From idea to launch in days, not months. MVP development, SaaS, AI agents & mobile apps. Book your free strategy call."
@@ -199,7 +196,7 @@
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:site_name" content="MakeItUP" />
+	<meta property="og:site_name" content="RaviRaj" />
 </svelte:head>
 
 <header class="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -223,7 +220,6 @@
 					<path d="M5 20L8 12L12 15L16 6L19 20" />
 				</svg>
 			</span>
-			<span class="text-lg font-bold tracking-tight text-foreground">MakeItUP</span>
 		</a>
 
 		<div class="hidden md:flex">
@@ -299,7 +295,6 @@
 									<path d="M5 16L5 10L12 15L19 4L19 20" />
 								</svg>
 							</span>
-							<Sheet.Title class="text-base font-bold text-foreground">MakeItUP</Sheet.Title>
 						</a>
 					</Sheet.Header>
 
@@ -803,13 +798,13 @@
 	</div>
 </section>
 
-<section id="founder" class="bg-background py-16 md:py-24">
-	<div class="mx-auto max-w-2xl px-4 py-12 md:py-16">
-		<!-- ─ HEADER ──────────────────────────────────────── -->
+<section id="about" class="bg-background py-16 md:py-24">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<!-- ─ PROFILE HEADER ─────────────────────────────────── -->
 		<header
 			in:fly={{ y: 16, duration: 600, easing: cubicOut }}
 			out:fade={{ duration: 300 }}
-			class="mb-8 flex flex-wrap items-start gap-4"
+			class="mb-12 flex flex-wrap items-start gap-4"
 		>
 			<img
 				in:fade={{ duration: 500, delay: 100 }}
@@ -819,7 +814,7 @@
 			/>
 
 			<div class="min-w-0 flex-1">
-				<h1 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{name}</h1>
+				<h2 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{name}</h2>
 				<p class="mt-1 text-sm text-muted-foreground sm:text-base">{role}</p>
 			</div>
 
@@ -843,279 +838,76 @@
 			</div>
 		</header>
 
-		<div
-			in:fly={{ y: 12, duration: 500, delay: 150, easing: cubicOut }}
-			out:fade={{ duration: 300 }}
-			class="flex flex-wrap gap-x-8 gap-y-3"
-		>
-			<div>
-				<p class="mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
-					Location
-				</p>
-				<div class="flex items-center gap-1.5 text-sm text-foreground">
-					<svg
-						class="h-4 w-4 text-muted-foreground"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle
-							cx="12"
-							cy="10"
-							r="3"
-						/></svg
-					>
-					remote
+		<div class="grid gap-6 md:grid-cols-2">
+			<!-- ─ CARD 1: About, Socials & Skills ─────────────── -->
+			<section
+				id="contact"
+				in:fly={{ y: 16, duration: 600, delay: 150, easing: cubicOut }}
+				out:fade={{ duration: 300 }}
+				aria-label="About me"
+				class="flex flex-col rounded-xl border border-border bg-card p-6 md:p-8"
+			>
+				<h3 class="mb-2 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
+					About Me
+				</h3>
+				<!-- ─ Bio ──────────────────────────────────────── -->
+				<div class="space-y-3 text-sm leading-relaxed text-muted-foreground">
+					<p>
+						I'm a <strong class="font-medium text-foreground/90">self-taught developer</strong> and
+						most of what I've learned comes from
+						<strong class="font-medium text-foreground/90"
+							>hands-on projects, technical blogs, and learning from people around me</strong
+						>.
+					</p>
+					<p>
+						I mainly work with <code
+							class="rounded bg-muted px-1 underline decoration-gray-400/50 underline-offset-4"
+							>TypeScript, Python or Rust</code
+						> on a daily basis, and I'm comfortable owning the entire stack.
+					</p>
+					<p>
+						Beyond tech, I like to explore things that bring me peace and spark my curiosity — <strong
+							class="font-medium text-foreground/90"
+							>cooking, chess, cricket, traveling, and painting</strong
+						>.
+					</p>
 				</div>
-			</div>
 
-			<div>
-				<p class="mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
-					Email
-				</p>
-				<div class="flex items-center gap-1.5 text-sm text-foreground">
-					<svg
-						class="h-4 w-4 text-muted-foreground"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						><path
-							d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-						/><polyline points="22,6 12,13 2,6" /></svg
+				<!-- ─ Skills ───────────────────────────────────── -->
+				<div class="mt-8">
+					<p
+						class="mb-4 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase"
 					>
-					{email}
-				</div>
-			</div>
-		</div>
-
-		<!-- ── BIO ─────────────────────────────────────────── -->
-		<section
-			in:fly={{ y: 16, duration: 600, delay: 200, easing: cubicOut }}
-			out:fade={{ duration: 300 }}
-			aria-label="About"
-			class="my-12 space-y-3 text-sm leading-relaxed text-muted-foreground"
-		>
-			<p>
-				I'm a <strong class="font-medium text-foreground/90">self-taught developer</strong> and most
-				of what I've learned comes from
-				<strong class="font-medium text-foreground/90"
-					>hands-on projects, technical blogs, and learning from people around me</strong
-				>.
-			</p>
-			<p>
-				I mainly work with <code
-					class="rounded bg-muted px-1 underline decoration-gray-400/50 underline-offset-4"
-					>TypeScript, Python or Rust</code
-				> on a daily basis, and I'm comfortable owning the entire stack.
-			</p>
-			<p>
-				Beyond tech, I like to explore things that bring me peace and spark my curiosity — <strong
-					class="font-medium text-foreground/90"
-					>cooking, chess, cricket, traveling, and painting</strong
-				>.
-			</p>
-		</section>
-
-		<div in:fade={{ duration: 600, delay: 300 }} class="mb-12 h-px bg-border"></div>
-
-		<!-- ── EXPERIENCE ──────────────────────────────────── -->
-		<section
-			in:fly={{ y: 16, duration: 600, delay: 350, easing: cubicOut }}
-			out:fade={{ duration: 300 }}
-			class="mb-12"
-		>
-			<p class="mb-6 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
-				Experience
-			</p>
-
-			<div class="space-y-0">
-				{#each journey as item, i (item.title)}
-					<div
-						in:fly={{ y: 12, duration: 500, delay: stagger(i, 400, 100), easing: cubicOut }}
-						out:fade={{ duration: 300 }}
-						class="relative pb-8 last:pb-0"
-					>
-						{#if i < journey.length - 1}
-							<div
-								in:fade={{ duration: 400, delay: stagger(i, 450, 100) }}
-								class="absolute top-0 bottom-0 left-0 ml-1.5 w-px bg-border"
-							></div>
-						{/if}
-
-						<div class="relative flex gap-4">
-							<div class="mt-2 shrink-0">
-								<div
-									in:fade={{ duration: 300, delay: stagger(i, 450, 100) }}
-									class="h-2.5 w-2.5 rounded-full {item.type === 'work'
-										? 'bg-primary ring-4 ring-background'
-										: 'bg-muted-foreground ring-4 ring-background'}"
-								></div>
-							</div>
-
-							<div class="min-w-0 flex-1">
-								<div
-									class="mb-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+						My Tech Stack
+					</p>
+					<div class="flex flex-wrap gap-2">
+						{#each skills as skill, i (skill.name)}
+							<div in:fade={{ duration: 400, delay: stagger(i, 400, 30) }} class="group relative">
+								<img
+									src={skill.url}
+									alt={skill.name}
+									class="h-8 w-8 rounded-lg border border-border bg-background p-1.5 transition-all hover:scale-110 hover:border-foreground/20"
+									loading="lazy"
+								/>
+								<span
+									class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-[10px] font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100"
 								>
-									<h3 class="text-base font-semibold text-foreground">{item.title}</h3>
-									<time
-										datetime={item.datetime}
-										class="shrink-0 font-mono text-sm text-muted-foreground"
-									>
-										{item.period}
-									</time>
-								</div>
-
-								<div class="mb-3 flex flex-wrap items-center gap-2">
-									<span class="text-sm text-foreground">{item.company}</span>
-									<span class="text-muted-foreground">·</span>
-									<span class="text-sm text-muted-foreground">{item.location}</span>
-								</div>
-
-								<p class="mb-3 text-sm leading-relaxed text-muted-foreground">
-									{item.description}
-								</p>
-
-								{#if item.highlights && item.highlights.length > 0}
-									<ul class="mb-3 space-y-1.5">
-										{#each item.highlights as highlight (highlight)}
-											<li class="flex items-start gap-2 text-sm text-muted-foreground">
-												<span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground"
-												></span>
-												<span>{highlight}</span>
-											</li>
-										{/each}
-									</ul>
-								{/if}
-
-								<!-- Tech Logos instead of text -->
-								{#if item.tech && item.tech.length > 0}
-									<div class="mt-3 flex flex-wrap items-center gap-2">
-										{#each item.tech as tech (tech)}
-											{#if techLogos[tech]}
-												<div class="group relative">
-													<img
-														src={techLogos[tech]}
-														alt={tech}
-														class="h-5 w-5 rounded transition-transform hover:scale-110"
-														loading="lazy"
-													/>
-													<span
-														class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-[10px] font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100"
-													>
-														{tech}
-													</span>
-												</div>
-											{:else}
-												<span
-													class="inline-flex items-center rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border ring-inset"
-												>
-													{tech}
-												</span>
-											{/if}
-										{/each}
-									</div>
-								{/if}
+									{skill.name}
+								</span>
 							</div>
-						</div>
+						{/each}
 					</div>
-				{/each}
-			</div>
-		</section>
+				</div>
 
-		<div in:fade={{ duration: 600, delay: 1100 }} class="mb-12 h-px bg-border"></div>
-
-		<section
-			id="contact"
-			in:fly={{ y: 16, duration: 600, delay: 650, easing: cubicOut }}
-			out:fade={{ duration: 300 }}
-			class="mb-12"
-		>
-			<p class="mb-4 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase">
-				Let's Work Together & My Tech Stack
-			</p>
-
-			<div class="my-8 flex flex-wrap gap-2">
-				{#each skills as skill, i (skill.name)}
-					<div in:fade={{ duration: 400, delay: stagger(i, 700, 30) }} class="group relative">
-						<img
-							src={skill.url}
-							alt={skill.name}
-							class="h-8 w-8 rounded-lg border border-border bg-card p-1.5 transition-all hover:scale-110 hover:border-foreground/20"
-							loading="lazy"
-						/>
-						<span
-							class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-[10px] font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100"
-						>
-							{skill.name}
-						</span>
-					</div>
-				{/each}
-			</div>
-
-			<div class="grid gap-6 md:grid-cols-2">
-				<!-- Left Card: Get in Touch -->
-				<div
-					in:fly={{ y: 12, duration: 500, delay: 1200, easing: cubicOut }}
-					out:fade={{ duration: 300 }}
-					class="rounded-xl border border-border bg-card p-6"
-				>
-					<h3
-						class="mb-2 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl"
+				<!-- ─ Social links ─────────────────────────────── -->
+				<div class="mt-8">
+					<p
+						class="mb-2 text-[10px] font-semibold tracking-wider text-muted-foreground/60 uppercase"
 					>
-						Get in Touch
-					</h3>
-					<p class="mb-6 text-sm text-muted-foreground">
-						Choose your preferred method to connect and let's discuss your project.
+						Let's Work Together
 					</p>
 
-					<div class="space-y-4 divide-y divide-border">
-						<a
-							href="https://cal.com/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="group flex items-start justify-between gap-4 py-3"
-						>
-							<div class="flex items-start gap-3">
-								<svg
-									class="mt-0.5 h-5 w-5 text-muted-foreground"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line
-										x1="16"
-										x2="16"
-										y1="2"
-										y2="6"
-									/><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /></svg
-								>
-								<div>
-									<p
-										class="text-sm font-medium text-foreground transition-colors group-hover:text-primary"
-									>
-										Schedule a free call
-									</p>
-									<p class="text-xs text-muted-foreground">30-minute strategy session</p>
-								</div>
-							</div>
-							<svg
-								class="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg
-							>
-						</a>
-
+					<div class="divide-y divide-border">
 						<a href="mailto:{email}" class="group flex items-start justify-between gap-4 py-3">
 							<div class="flex items-start gap-3">
 								<svg
@@ -1184,6 +976,34 @@
 								stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg
 							>
 						</a>
+
+						<a
+							href="https://api.whatsapp.com/send?phone=919350167284"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group flex items-start justify-between gap-4 py-3"
+						>
+							<div class="flex items-start gap-3">
+								<IconBrandWhatsapp class="mt-0.5 h-5 w-5 text-muted-foreground" />
+								<div>
+									<p
+										class="text-sm font-medium text-foreground transition-colors group-hover:text-primary"
+									>
+										Message on WhatsApp
+									</p>
+									<p class="text-xs text-muted-foreground">For a quick chat</p>
+								</div>
+							</div>
+							<svg
+								class="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg
+							>
+						</a>
 					</div>
 
 					<div class="mt-6 space-y-2">
@@ -1217,67 +1037,130 @@
 						</div>
 					</div>
 				</div>
+			</section>
 
-				<!-- Right Card: Book Free Consultation -->
-				<div
-					in:fly={{ y: 12, duration: 500, delay: 1250, easing: cubicOut }}
-					out:fade={{ duration: 300 }}
-					class="rounded-xl border border-border bg-card p-6"
-				>
-					<h3
-						class="mb-3 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl"
-					>
-						LET'S BUILD
-					</h3>
-					<p class="mb-6 text-sm text-muted-foreground">
-						Ready to bring your app idea to life? Book a free consultation.
-					</p>
+			<!-- ─ CARD 2: Experience ──────────────────────────── -->
+			<section
+				in:fly={{ y: 16, duration: 600, delay: 250, easing: cubicOut }}
+				out:fade={{ duration: 300 }}
+				aria-label="Experience"
+				class="flex flex-col rounded-xl border border-border bg-card p-6 md:p-8"
+			>
+				<h3 class="mb-4 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-2xl">
+					Experience
+				</h3>
 
-					<a
-						href="https://cal.com/calravi/30min"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="mb-8 inline-flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
-					>
-						Talk With me
-					</a>
+				<div class="space-y-0">
+					{#each journey as item, i (item.title)}
+						<div
+							in:fly={{ y: 12, duration: 500, delay: stagger(i, 400, 100), easing: cubicOut }}
+							out:fade={{ duration: 300 }}
+							class="relative pb-8 last:pb-0"
+						>
+							{#if i < journey.length - 1}
+								<div
+									in:fade={{ duration: 400, delay: stagger(i, 450, 100) }}
+									class="absolute top-0 bottom-0 left-0 ml-1.5 w-px bg-border"
+								></div>
+							{/if}
 
-					<div class="space-y-4">
-						<div class="flex items-start gap-4">
-							<div
-								class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background font-bold text-foreground shadow-sm"
-							>
-								01
-							</div>
-							<div class="flex-1 border-l border-dashed border-border pt-1.5 pl-4">
-								<p class="text-sm text-foreground">Share your app idea with me</p>
+							<div class="relative flex gap-4">
+								<div class="mt-2 shrink-0">
+									<div
+										in:fade={{ duration: 300, delay: stagger(i, 450, 100) }}
+										class="h-2.5 w-2.5 rounded-full {item.type === 'work'
+											? 'bg-primary ring-4 ring-background'
+											: 'bg-muted-foreground ring-4 ring-background'}"
+									></div>
+								</div>
+
+								<div class="min-w-0 flex-1">
+									<div
+										class="mb-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+									>
+										<h4 class="text-base font-semibold text-foreground">{item.title}</h4>
+										<time
+											datetime={item.datetime}
+											class="shrink-0 font-mono text-sm text-muted-foreground"
+										>
+											{item.period}
+										</time>
+									</div>
+
+									<div class="mb-3 flex flex-wrap items-center gap-2">
+										<span class="text-sm text-foreground">{item.company}</span>
+										<span class="text-muted-foreground">·</span>
+										<span class="text-sm text-muted-foreground">{item.location}</span>
+									</div>
+
+									<p class="mb-3 text-sm leading-relaxed text-muted-foreground">
+										{item.description}
+									</p>
+
+									{#if item.highlights && item.highlights.length > 0}
+										<ul class="mb-3 space-y-1.5">
+											{#each item.highlights as highlight (highlight)}
+												<li class="flex items-start gap-2 text-sm text-muted-foreground">
+													<span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground"
+													></span>
+													<span>{highlight}</span>
+												</li>
+											{/each}
+										</ul>
+									{/if}
+
+									{#if item.tech && item.tech.length > 0}
+										<div class="mt-3 flex flex-wrap items-center gap-2">
+											{#each item.tech as tech (tech)}
+												{#if techLogos[tech]}
+													<div class="group relative">
+														<img
+															src={techLogos[tech]}
+															alt={tech}
+															class="h-5 w-5 rounded transition-transform hover:scale-110"
+															loading="lazy"
+														/>
+														<span
+															class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-[10px] font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100"
+														>
+															{tech}
+														</span>
+													</div>
+												{:else}
+													<span
+														class="inline-flex items-center rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border ring-inset"
+													>
+														{tech}
+													</span>
+												{/if}
+											{/each}
+										</div>
+									{/if}
+								</div>
 							</div>
 						</div>
+					{/each}
+				</div>
 
-						<div class="flex items-start gap-4">
-							<div
-								class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background font-bold text-foreground shadow-sm"
-							>
-								02
-							</div>
-							<div class="flex-1 border-l border-dashed border-border pt-1.5 pl-4">
-								<p class="text-sm text-foreground">Get a free project assessment</p>
-							</div>
-						</div>
-
-						<div class="flex items-start gap-4">
-							<div
-								class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background font-bold text-foreground shadow-sm"
-							>
-								03
-							</div>
-							<div class="flex-1 border-l border-dashed border-border pt-1.5 pl-4">
-								<p class="text-sm text-foreground">Receive a tailored development plan</p>
-							</div>
-						</div>
+				<div class="mt-auto pt-8">
+					<div class="rounded-lg border border-border bg-background p-5">
+						<h4 class="mb-1 text-base font-bold tracking-wide text-foreground uppercase">
+							Let's Build
+						</h4>
+						<p class="mb-4 text-sm text-muted-foreground">
+							Ready to bring your app idea to life? Book a free consultation.
+						</p>
+						<a
+							href="https://cal.com/calravi/30min"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
+						>
+							Talk With me
+						</a>
 					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		</div>
 	</div>
 </section>
