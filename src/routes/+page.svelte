@@ -204,7 +204,7 @@
 		aria-label="Main navigation"
 		class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
 	>
-		<a href="/" onclick={close} class="flex shrink-0 items-center gap-2.5 select-none">
+		<a href="/" onclick={close} aria-label="Home" class="flex shrink-0 items-center gap-2.5 select-none">
 			<span
 				class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
 			>
@@ -279,7 +279,7 @@
 
 				<Sheet.Content side="left" class="w-72 bg-background p-0">
 					<Sheet.Header class="border-b border-border px-6 py-4">
-						<a href="#home" onclick={close} class="flex items-center gap-2.5 select-none">
+						<a href="#hero-section" onclick={close} aria-label="Home" class="flex items-center gap-2.5 select-none">
 							<span
 								class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"
 							>
@@ -498,7 +498,7 @@
 	</div>
 </section>
 
-<section id="process" class="bg-background py-16 md:py-24">
+<section id="works" class="bg-background py-16 md:py-24">
 	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<div class="mb-12 text-center">
 			<h2 class="mb-2 text-3xl font-black tracking-tight text-foreground uppercase md:text-4xl">
